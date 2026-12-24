@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Motu Patlu — Pizza Corner &amp; Fried Chicken | Order Online</title>
+  <meta name="description" content="Order hot pizzas, crispy broast, double decker burgers, loaded fries, baked pasta &amp; 13 value deals from Motu Patlu — Pizza Corner &amp; Fried Chicken, Chak # 72 G.B, Faisalabad. WhatsApp Home Delivery: 0342-7799332." />
+  <meta property="og:title" content="Motu Patlu — Pizza Corner &amp; Fried Chicken" />
+  <meta property="og:description" content="Food With A New Passion. Instant WhatsApp Ordering • Zero App Fees • Home Delivery 0342-7799332." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="hero-feast.jpg" />
+  <meta name="theme-color" content="#0d0d10" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Delivery Bar -->
+  <div class="top-ticker">
+    <div class="container ticker-inner">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span><strong>HOME DELIVERY:</strong> <a href="tel:03427799332">0342-7799332</a></span>
+      <span class="ticker-sep">&bull;</span>
+      <span>End Corner, Main Road Chak # 72 G.b, Fsd.</span>
+      <span class="ticker-sep hide-sm">&bull;</span>
+      <a class="hide-sm" href="qr-poster.html">Printable QR Poster</a>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Motu Patlu Home">
+        <span class="brand-seal" aria-hidden="true">
+          <span class="seal-mp">MP</span>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-title">MOTU PATLU</span>
+          <span class="brand-sub">Pizza Corner &amp; Fried Chicken</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#budget">Deal Finder</a>
+        <a href="#deals">Hot Deals</a>
+        <a href="#menu">Full Menu</a>
+        <a href="#feedback">Feedback</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-pill" id="shareMenuBtn" title="Share menu on WhatsApp" aria-label="Share menu on WhatsApp">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span class="hide-xs">Share</span>
+        </button>
+
+        <button type="button" class="cart-btn" id="openCartBtn" aria-controls="cartDrawer" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="hide-xs">Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner (Poster-Matched Brick Charcoal + Lime + Red) -->
+    <section class="hero brick-bg">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="passion-pill">
+            <span>&#128293;</span> Food With A New Passion
+          </div>
+          <h1>
+            <span class="brand-display-red">MOTU PATLU</span>
+            <span class="hero-h1-sub">Fresh Pizza, Crispy Broast &amp; Loaded Zingers.</span>
+          </h1>
+          <p class="hero-lead">
+            Skip busy phone lines. Pick your flavors, check your exact PKR bill, and send a kitchen-ready order slip straight to our WhatsApp in seconds.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#menu" class="btn btn-lime">Browse Full Menu</a>
+            <a href="#deals" class="btn btn-red">13 Hot Deals</a>
+            <button type="button" class="btn btn-outline" id="reorderHeroBtn" hidden>
+              &#8635; Reorder Last Order
+            </button>
+          </div>
+
+          <div class="hero-proof">
+            <div class="proof-box">
+              <strong>55+</strong>
+              <span>Items &amp; Flavors</span>
+            </div>
+            <div class="proof-box">
+              <strong>13</strong>
+              <span>Value Combos</span>
+            </div>
+            <div class="proof-box">
+              <strong>Rs. 180</strong>
+              <span>Starts From</span>
+            </div>
+            <div class="proof-box">
+              <strong>0 Fees</strong>
+              <span>Direct WhatsApp</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo-frame">
+            <img src="hero-feast.jpg" alt="Motu Patlu pizza, crispy double zinger burger, and golden fries" />
+            <div class="floating-deal-card">
+              <span class="fdc-tag">Most Ordered</span>
+              <strong>Family Fun Deal</strong>
+              <span class="fdc-desc">Large Pizza + 2 Zingers + 6 Wings + Fries + 1.5L</span>
+              <div class="fdc-row">
+                <span class="price-pill">Rs. 2,200</span>
+                <button type="button" class="btn-mini-add" data-quick-deal="deal-family-fun">+ Add</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Category Strip (All 6 Real Food Photos) -->
+    <section class="gallery-strip">
+      <div class="container">
+        <div class="gallery-scroll">
+          <button type="button" class="cat-tile" data-jump-cat="Special Pizza">
+            <img src="hero-feast.jpg" alt="Special and traditional flavor pizzas" loading="lazy" />
+            <span>Pizzas &amp; Crusts</span>
+          </button>
+          <button type="button" class="cat-tile" data-jump-cat="Burgers">
+            <img src="burger-zinger.jpg" alt="Crispy zinger and double decker burgers" loading="lazy" />
+            <span>Burgers</span>
+          </button>
+          <button type="button" class="cat-tile" data-jump-cat="Fried Chicken">
+            <img src="fried-chicken.jpg" alt="Crispy wings, nuggets, and broast" loading="lazy" />
+            <span>Fried &amp; Broast</span>
+          </button>
+          <button type="button" class="cat-tile" data-jump-cat="Rolls & Shawarma">
+            <img src="fries-rolls.jpg" alt="Loaded fries and shawarma paratha rolls" loading="lazy" />
+            <span>Rolls &amp; Fries</span>
+          </button>
+          <button type="button" class="cat-tile" data-jump-cat="Pastas">
+            <img src="pasta-baked.jpg" alt="Creamy baked chicken pasta" loading="lazy" />
+            <span>Pastas</span>
+          </button>
+          <button type="button" class="cat-tile" data-jump-cat="Platter & Sandwiches">
+            <img src="platter-combo.jpg" alt="M.P Special Platter with spin rolls and wings" loading="lazy" />
+            <span>M.P Platter</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Budget & Group Deal Finder (High-Value Static JS Tool) -->
+    <section class="section budget-section" id="budget">
+      <div class="container">
+        <div class="budget-card">
+          <div class="budget-head">
+            <div>
+              <span class="eyebrow">Smart Deal Finder</span>
+              <h2>Pick Your Budget &mdash; We&rsquo;ll Find the Best Deal</h2>
+              <p>Tap who is eating and your max budget to see exact combos with <strong>cost per person</strong>.</p>
+            </div>
+            <div class="group-picker" role="group" aria-label="Number of people">
+              <span class="picker-label">People Eating:</span>
+              <div class="stepper">
+                <button type="button" id="peopleMinus" aria-label="Decrease people">&minus;</button>
+                <strong id="peopleCount">2</strong>
+                <button type="button" id="peoplePlus" aria-label="Increase people">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="budget-pills" role="group" aria-label="Maximum budget">
+            <button type="button" class="budget-pill active" data-budget="all">All Deals</button>
+            <button type="button" class="budget-pill" data-budget="600">Under Rs. 600</button>
+            <button type="button" class="budget-pill" data-budget="1200">Under Rs. 1,200</button>
+            <button type="button" class="budget-pill" data-budget="1800">Under Rs. 1,800</button>
+            <button type="button" class="budget-pill" data-budget="3500">Family (Up to 3,500)</button>
+            <button type="button" class="budget-pill" data-budget="6000">Party Pack</button>
+          </div>
+
+          <div class="budget-results" id="budgetResults"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Hot & Special Deals -->
+    <section class="section deals-section" id="deals">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Poster Specials</span>
+            <h2>Hot &amp; Special Deals</h2>
+            <p class="section-sub">All 13 combos straight from our official menu poster &mdash; including M.P Special Family Fun &amp; Hungama Deals.</p>
+          </div>
+          <a href="#menu" class="lime-link">Jump to Full Menu &darr;</a>
+        </div>
+        <div class="deals-grid" id="dealsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Full Digital Menu -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Complete Menu</span>
+            <h2>Every Category, Every Size &amp; Price</h2>
+            <p class="section-sub">Prices in PKR. Large Special &amp; Traditional pizzas include a <strong>1000ml Drink</strong>. For <strong>Behari Kabab</strong> on Special Pizzas, check the +Rs. 100 option.</p>
+          </div>
+        </div>
+
+        <div class="menu-toolbar" id="menuToolbar">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="menuSearch" placeholder="Search zinger, pizza, broast, pasta, platter..." aria-label="Search menu items" autocomplete="off" />
+            <button type="button" id="clearSearchBtn" class="clear-x" aria-label="Clear search" hidden>&times;</button>
+          </div>
+          <div class="cat-pills" id="categoryPills" role="tablist" aria-label="Filter menu by category"></div>
+        </div>
+
+        <div class="menu-meta" id="resultsMeta"></div>
+        <div id="menuContainer"></div>
+      </div>
+    </section>
+
+    <!-- Delivery, Location & Private Complaints/Feedback -->
+    <section class="section feedback-section brick-bg" id="feedback">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Store Info Card -->
+          <div class="panel-card">
+            <span class="eyebrow">Visit or Order Direct</span>
+            <h2>For Home Delivery</h2>
+            <p class="panel-lead">Zero third-party app charges. Direct fresh delivery from our kitchen in Chak # 72 G.B, Faisalabad.</p>
+
+            <div class="detail-rows">
+              <div class="detail-row">
+                <div class="detail-icon" aria-hidden="true">&#128205;</div>
+                <div class="detail-body">
+                  <strong>Address</strong>
+                  <p>End Corner, Main Road Chak # 72 G.b, Fsd.</p>
+                </div>
+                <button type="button" class="copy-chip" data-copy="End Corner, Main Road Chak # 72 G.b, Faisalabad">Copy</button>
+              </div>
+
+              <div class="detail-row">
+                <div class="detail-icon" aria-hidden="true">&#128222;</div>
+                <div class="detail-body">
+                  <strong>Home Delivery (Call &amp; WhatsApp)</strong>
+                  <p><a href="tel:03427799332">0342-7799332</a></p>
+                </div>
+                <button type="button" class="copy-chip" data-copy="0342-7799332">Copy</button>
+              </div>
+
+              <div class="detail-row">
+                <div class="detail-icon" aria-hidden="true">&#128172;</div>
+                <div class="detail-body">
+                  <strong>Complaints &amp; Suggestions</strong>
+                  <p><a href="tel:03070607363">0307-0607363</a></p>
+                </div>
+                <button type="button" class="copy-chip" data-copy="0307-0607363">Copy</button>
+              </div>
+            </div>
+
+            <div class="panel-actions">
+              <a href="https://wa.me/923427799332?text=Assalam-o-Alaikum%20Motu%20Patlu%2C%20I%20want%20to%20place%20a%20home%20delivery%20order." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp Delivery</a>
+              <a href="qr-poster.html" class="btn btn-outline">Print Counter QR Poster</a>
+            </div>
+          </div>
+
+          <!-- Private Complaints & Suggestions Card (Routes to 0307-0607363) -->
+          <div class="panel-card feedback-card">
+            <span class="eyebrow">Direct to Management</span>
+            <h2>Complaints &amp; Suggestions</h2>
+            <p class="panel-lead">Have feedback on taste, delivery time, or a menu request? Send it privately straight to the owner&rsquo;s feedback WhatsApp.</p>
+
+            <form id="feedbackForm" class="feedback-form">
+              <div class="form-field">
+                <label for="fbName">Your Name (Optional)</label>
+                <input type="text" id="fbName" placeholder="e.g. Usman Tariq" />
+              </div>
+              <div class="form-field">
+                <label for="fbType">Feedback Type</label>
+                <select id="fbType">
+                  <option value="Suggestion">Menu Suggestion / Idea</option>
+                  <option value="Complaint">Order or Delivery Complaint</option>
+                  <option value="Compliment">Compliment / Review</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="fbMessage">Message</label>
+                <textarea id="fbMessage" rows="3" placeholder="Tell us how we can serve you better..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-lime btn-block">Send Privately on WhatsApp (0307-0607363)</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="brand">
+        <span class="brand-seal sm" aria-hidden="true"><span class="seal-mp">MP</span></span>
+        <div class="brand-copy">
+          <span class="brand-title">MOTU PATLU</span>
+          <span class="brand-sub">End Corner, Main Road Chak # 72 G.b, Fsd.</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#budget">Deal Finder</a>
+        <a href="#deals">Deals</a>
+        <a href="#menu">Menu</a>
+        <a href="qr-poster.html">QR Poster</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; <span id="yearNow">2026</span> Motu Patlu Pizza Corner &amp; Fried Chicken.</span>
+        <span class="credit">
+          Built by <a href="https://wa.me/923411677117?text=Hi%20ComposeAxis%2C%20I%20saw%20the%20Motu%20Patlu%20website%20and%20want%20one%20for%20my%20shop." target="_blank" rel="noopener noreferrer"><strong>ComposeAxis</strong></a> &bull; <a href="https://wa.me/923411677117" target="_blank" rel="noopener noreferrer">+92 341 1677117</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile App-Like Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Quick mobile navigation">
+    <a href="#deals">
+      <span aria-hidden="true">&#128293;</span>
+      <span>Deals</span>
+    </a>
+    <a href="#menu">
+      <span aria-hidden="true">&#127829;</span>
+      <span>Menu</span>
+    </a>
+    <a href="#budget">
+      <span aria-hidden="true">&#128176;</span>
+      <span>Budget</span>
+    </a>
+    <button type="button" id="mobileNavCartBtn">
+      <span class="mnav-cart-wrap" aria-hidden="true">
+        &#128722;
+        <em id="mobileNavBadge" hidden>0</em>
+      </span>
+      <span id="mobileNavCartLabel">Cart</span>
+    </button>
+  </nav>
+
+  <!-- Slide-Out Order Slip Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" hidden>
+    <div class="drawer-head">
+      <div>
+        <h2 id="cartDrawerTitle">Kitchen Order Slip</h2>
+        <p class="drawer-ticket">Ticket ID: <strong id="ticketId">#MP-1001</strong></p>
+      </div>
+      <button type="button" class="close-x" id="closeCartBtn" aria-label="Close order cart">&times;</button>
+    </div>
+
+    <div class="fulfillment-toggle" role="group" aria-label="Order type">
+      <button type="button" class="ft-btn active" data-mode="Home Delivery">&#128757; Home Delivery</button>
+      <button type="button" class="ft-btn" data-mode="Self Pickup">&#127978; Self Pickup</button>
+    </div>
+
+    <div class="cart-scroll" id="cartItems"></div>
+
+    <div class="drawer-foot">
+      <div class="checkout-inputs">
+        <input type="text" id="custName" placeholder="Your Name (e.g. Ali Raza)" autocomplete="name" />
+        <input type="text" id="custAddress" placeholder="Delivery Address / Street / Landmark" autocomplete="street-address" />
+        <input type="text" id="custNotes" placeholder="Notes (spicy, extra mayo dip, call outside...)" />
+      </div>
+
+      <div class="totals-row">
+        <span>Estimated Subtotal</span>
+        <strong id="cartSubtotal">Rs. 0</strong>
+      </div>
+      <p class="totals-note">Delivery charges (if any) are confirmed directly on WhatsApp.</p>
+
+      <div class="drawer-btns">
+        <button type="button" class="btn btn-whatsapp btn-block" id="sendWhatsappBtn">Send Order Slip to WhatsApp</button>
+        <div class="drawer-sub-btns">
+          <button type="button" class="btn btn-outline btn-sm" id="copyOrderBtn">Copy Order Slip</button>
+          <button type="button" class="btn btn-outline btn-sm danger" id="clearCartBtn">Clear Cart</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,15 +1,20 @@
 {
   "name": "Motu Patlu — Pizza Corner & Fried Chicken",
   "short_name": "Motu Patlu",
-  "description": "Order hot pizzas, crispy broast, zinger burgers, loaded fries & deals via WhatsApp.",
+  "description": "Order hot pizzas, crispy broast, burgers & deals directly via WhatsApp.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0b0b0e",
-  "theme_color": "#0b0b0e",
+  "background_color": "#0f0f0d",
+  "theme_color": "#99cc33",
   "icons": [
     {
       "src": "favicon.png",
       "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
       "type": "image/png"
     }
   ]

@@ -1,16 +1,18 @@
 /* Motu Patlu — Pizza Corner & Fried Chicken
- * Pure classic HTML/CSS/JS storefront for GitHub Pages (zero database)
+ * Official GitHub Pages Storefront (Pure HTML/CSS/JS — Zero Database)
  */
 (function () {
   'use strict';
 
-  var DELIVERY_WHATSAPP = '923427799332';
-  var FEEDBACK_WHATSAPP = '923070607363';
-  var CART_KEY = 'mp_pro_cart_v2';
-  var LAST_ORDER_KEY = 'mp_pro_last_order_v2';
+  var DELIVERY_WHATSAPP = '923427799332'; // Mian Umar Farooq
+  var FEEDBACK_WHATSAPP = '923070607363'; // Complaints & Suggestions
+  var CART_KEY = 'mp_official_cart_v3';
+  var LAST_ORDER_KEY = 'mp_official_last_order_v3';
+  var FAV_KEY = 'mp_official_favs_v3';
 
   var CATEGORY_ORDER = [
     'All',
+    'Favorites',
     'Deals',
     'Burgers',
     'Rolls & Shawarma',
@@ -42,11 +44,11 @@
     { id: 'deal-sixer', name: 'Sixer Deal', category: 'Deals', price: 1550, badge: 'Squad', desc: '5-Zinger Burgers + 1-Ltr. Drink' },
     { id: 'deal-happy', name: 'Happy Deal', category: 'Deals', price: 1700, badge: 'Best Seller', desc: '1-Large Pizza + 6-Pcs Wings + 1-Ltr. Drink' },
     { id: 'deal-super', name: 'Super Deal', category: 'Deals', price: 1750, badge: 'Combo', desc: '1-Large Pizza + 1-F2 Pasta + 1.5-Ltr. Drink' },
-    { id: 'deal-family-fun', name: 'Family Fun Deal', category: 'Deals', price: 2200, badge: 'M.P Special', lime: true, desc: '1-Large Pizza + 2-Zinger Burgers + 6-Pcs Wings + Fries + 1.5-Ltr. Drink' },
+    { id: 'deal-family-fun', name: 'Family Fun Deal', category: 'Deals', price: 2200, badge: 'M.P Special', desc: '1-Large Pizza + 2-Zinger Burgers + 6-Pcs Wings + Fries + 1.5-Ltr. Drink' },
     { id: 'deal-jumbo', name: 'Jumbo Deal', category: 'Deals', price: 2300, badge: 'Double Pizza', desc: '2-Large Pizza + 1.5-Ltr. Drink' },
-    { id: 'deal-family-feast', name: 'Family Feast', category: 'Deals', price: 3200, badge: 'Family', lime: true, desc: '2-Large Pizza + 1-F2 Pasta + 1-Zinger Burger + 1.5-Ltr. Drink' },
-    { id: 'deal-hungama', name: 'Hungama Deal', category: 'Deals', price: 3500, badge: 'M.P Special', lime: true, desc: '3-Large Pizza + 1.5-Ltr. Drink' },
-    { id: 'deal-birthday', name: 'Birthday Bash Deal', category: 'Deals', price: 5500, badge: 'Party Pack', lime: true, desc: '3-Large Pizza + 3-Zinger Burger + 3-Special F-1 Pasta + 1.5-Ltr. Drink' }
+    { id: 'deal-family-feast', name: 'Family Feast', category: 'Deals', price: 3200, badge: 'Family', desc: '2-Large Pizza + 1-F2 Pasta + 1-Zinger Burger + 1.5-Ltr. Drink' },
+    { id: 'deal-hungama', name: 'Hungama Deal', category: 'Deals', price: 3500, badge: 'M.P Special', desc: '3-Large Pizza + 1.5-Ltr. Drink' },
+    { id: 'deal-birthday', name: 'Birthday Bash Deal', category: 'Deals', price: 5500, badge: 'Party Pack', desc: '3-Large Pizza + 3-Zinger Burger + 3-Special F-1 Pasta + 1.5-Ltr. Drink' }
   ];
 
   var MENU_ITEMS = [
@@ -158,7 +160,7 @@
       { label: 'Large + 1000ml Drink', price: 1300 }
     ]},
 
-    // Stuffed Crust Pizza
+    // Stuffed Crust
     { id: 'sc-kabab', name: 'Kabab Stuffer', category: 'Stuffed Crust', desc: 'Stuffed crust packed with savory kabab bites & cheese.', variants: [
       { label: 'Medium', price: 1200 },
       { label: 'Large', price: 1800 }
@@ -176,7 +178,7 @@
     { id: 'spc-crown', name: 'Crown Crust (Large)', category: 'Specialty Crusts', price: 1800, desc: 'Iconic crown-shaped stuffed crust loaded with chicken & sauce.' },
     { id: 'spc-mp-special', name: 'M.P Special — Cheese & Chicken (Large)', category: 'Specialty Crusts', price: 1500, desc: 'Signature large Motu Patlu cheese & chicken specialty pizza.' },
 
-    // M.P Special Platter & Sandwiches
+    // Platter & Sandwiches
     { id: 'pl-mp-platter', name: 'M.P Special Platter', category: 'Platter & Sandwiches', price: 700, desc: '4-Pcs of spin roll, 6-Pcs Oven Baked Wings, Served with Fries & Mayo Dip.' },
     { id: 'sw-mexican', name: 'Mexican Sandwich', category: 'Platter & Sandwiches', price: 500, desc: 'Toasted Mexican-spiced chicken sandwich with fresh veggies.' },
     { id: 'sw-mp-special', name: 'M.P Special Sandwich', category: 'Platter & Sandwiches', price: 550, desc: 'Stacked Motu Patlu house special toasted sandwich.' },
@@ -191,42 +193,79 @@
     ]}
   ];
 
+  // Official Google Reviews (verbatim text & metadata provided)
+  var HIGHLIGHT_REVIEWS = [
+    { name: 'Waqas Bashir Jattala', meta: 'Local Guide · 28 reviews · 1 photo · 6 years ago', text: 'Good Quality Pizza 🍕' },
+    { name: 'Afzal Wallahra', meta: 'Local Guide · 407 reviews · 90 photos · 2 years ago', text: 'Tasty food' },
+    { name: 'Waqas Khan', meta: 'Local Guide · 7 reviews · 205 photos · 5 years ago', text: 'Perfect for us 🙏' },
+    { name: 'Imran Imran', meta: '6 reviews · 1 photo · 4 years ago', text: 'Vip' },
+    { name: 'Rana Zohaib', meta: '1 review · 4 years ago', text: 'Nice pizza' },
+    { name: 'Ghazanfar Abbas', meta: 'Local Guide · 41 reviews · 5 years ago', text: 'Good' },
+    { name: 'Tariq M Bajwa (Successfulbajwa)', meta: '107 reviews · 3 years ago', text: '😂' }
+  ];
+
+  var OTHER_REVIEWERS = [
+    { name: 'Ahmad Ra', meta: 'a year ago' },
+    { name: 'M Noman', meta: '5 photos · a year ago' },
+    { name: 'Adil Attari', meta: '1 review · 2 photos · 2 years ago' },
+    { name: 'Yousaf Jamil', meta: 'Local Guide · 80 reviews · 18 photos · 3 years ago' },
+    { name: 'Usman Sarwar', meta: 'Local Guide · 4 reviews · 5 photos · 4 years ago' },
+    { name: 'muhammad adnan', meta: 'Local Guide · 8 reviews · 64 photos · 4 years ago' },
+    { name: 'Bilal Asif', meta: 'Local Guide · 105 reviews · 574 photos · 5 years ago' },
+    { name: 'Sundas Bukhari', meta: '1 review · 5 years ago' },
+    { name: 'Healthy Plate By SM', meta: '1 review · 6 years ago' }
+  ];
+
   function genTicket() {
     return '#MP-' + (1000 + Math.floor(Math.random() * 8999));
   }
-
-  var state = {
-    activeCategory: 'All',
-    searchQuery: '',
-    budgetMax: 'all',
-    people: 2,
-    fulfillment: 'Home Delivery',
-    ticketId: genTicket(),
-    cart: loadJson(CART_KEY, []),
-    selectedVariants: {},
-    behariSelected: {}
-  };
 
   function loadJson(key, fallback) {
     try {
       var raw = localStorage.getItem(key);
       return raw ? JSON.parse(raw) : fallback;
-    } catch (e) {
-      return fallback;
-    }
+    } catch (e) { return fallback; }
   }
 
   function saveJson(key, val) {
-    try {
-      localStorage.setItem(key, JSON.stringify(val));
-    } catch (e) {}
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
   }
 
-  function pkr(n) {
-    return 'Rs. ' + Number(n).toLocaleString('en-PK');
+  var state = {
+    activeCategory: 'All',
+    searchQuery: '',
+    sortBy: 'default',
+    budgetMax: 'all',
+    people: 2,
+    fulfillment: 'Home Delivery',
+    ticketId: genTicket(),
+    cart: loadJson(CART_KEY, []),
+    favorites: loadJson(FAV_KEY, []),
+    selectedVariants: {},
+    behariSelected: {}
+  };
+
+  function pkr(n) { return 'Rs. ' + Number(n).toLocaleString('en-PK'); }
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (s) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s];
+    });
+  }
+  function getItemMinPrice(item) {
+    if (item.variants && item.variants.length) return item.variants[0].price;
+    return item.price || 0;
+  }
+  function countInCartByItemId(itemId) {
+    var total = 0;
+    for (var i = 0; i < state.cart.length; i++) {
+      if (state.cart[i].key === itemId || state.cart[i].key.indexOf(itemId + '|') === 0) {
+        total += state.cart[i].qty;
+      }
+    }
+    return total;
   }
 
-  // DOM Elements
+  // DOM refs
   var dealsGrid = document.getElementById('dealsGrid');
   var budgetResults = document.getElementById('budgetResults');
   var peopleCount = document.getElementById('peopleCount');
@@ -237,6 +276,9 @@
   var resultsMeta = document.getElementById('resultsMeta');
   var menuSearch = document.getElementById('menuSearch');
   var clearSearchBtn = document.getElementById('clearSearchBtn');
+  var sortSelect = document.getElementById('sortSelect');
+  var reviewsGrid = document.getElementById('reviewsGrid');
+  var reviewerChips = document.getElementById('reviewerChips');
   var openCartBtn = document.getElementById('openCartBtn');
   var mobileNavCartBtn = document.getElementById('mobileNavCartBtn');
   var closeCartBtn = document.getElementById('closeCartBtn');
@@ -249,6 +291,7 @@
   var cartSubtotalEl = document.getElementById('cartSubtotal');
   var ticketIdEl = document.getElementById('ticketId');
   var custName = document.getElementById('custName');
+  var payMethod = document.getElementById('payMethod');
   var custAddress = document.getElementById('custAddress');
   var custNotes = document.getElementById('custNotes');
   var sendWhatsappBtn = document.getElementById('sendWhatsappBtn');
@@ -269,26 +312,38 @@
 
   function copyText(text, successMsg) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        showToast(successMsg || 'Copied!');
-      }).catch(function () {
-        fallbackCopy(text, successMsg);
-      });
+      navigator.clipboard.writeText(text).then(function () { showToast(successMsg || 'Copied!'); }).catch(function () { fallbackCopy(text, successMsg); });
     } else {
       fallbackCopy(text, successMsg);
     }
   }
-
   function fallbackCopy(text, successMsg) {
     var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
     try { document.execCommand('copy'); } catch (e) {}
     document.body.removeChild(ta);
     showToast(successMsg || 'Copied!');
+  }
+
+  // Properly controlled open/close drawer
+  function openCart() {
+    ticketIdEl.textContent = state.ticketId;
+    cartBackdrop.hidden = false;
+    cartDrawer.hidden = false;
+    cartBackdrop.classList.add('is-open');
+    cartDrawer.classList.add('is-open');
+    openCartBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCart() {
+    cartBackdrop.classList.remove('is-open');
+    cartDrawer.classList.remove('is-open');
+    cartBackdrop.hidden = true;
+    cartDrawer.hidden = true;
+    openCartBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
   }
 
   function addToCart(entry) {
@@ -300,6 +355,7 @@
     else state.cart.push({ key: entry.key, name: entry.name, variant: entry.variant || '', price: entry.price, qty: 1 });
     saveJson(CART_KEY, state.cart);
     renderCart();
+    renderMenu();
     showToast('Added: ' + entry.name + (entry.variant ? ' (' + entry.variant + ')' : ''));
   }
 
@@ -313,6 +369,20 @@
     }
     saveJson(CART_KEY, state.cart);
     renderCart();
+    renderMenu();
+  }
+
+  function toggleFavorite(itemId) {
+    var idx = state.favorites.indexOf(itemId);
+    if (idx === -1) {
+      state.favorites.push(itemId);
+      showToast('Saved to Favorites ♥');
+    } else {
+      state.favorites.splice(idx, 1);
+      showToast('Removed from Favorites');
+    }
+    saveJson(FAV_KEY, state.favorites);
+    renderMenu();
   }
 
   function cartTotals() {
@@ -321,32 +391,15 @@
     return { count: count, total: total };
   }
 
-  function openCart() {
-    ticketIdEl.textContent = state.ticketId;
-    cartBackdrop.hidden = false;
-    cartDrawer.hidden = false;
-    openCartBtn.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeCart() {
-    cartBackdrop.hidden = true;
-    cartDrawer.hidden = true;
-    openCartBtn.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-  }
-
   function renderBudgetFinder() {
     peopleCount.textContent = String(state.people);
     var max = state.budgetMax === 'all' ? Infinity : Number(state.budgetMax);
     var matches = DEALS.filter(function (d) { return d.price <= max; });
     budgetResults.innerHTML = '';
-
     if (matches.length === 0) {
       budgetResults.innerHTML = '<div class="empty-state">No deals under that budget. Try a higher range!</div>';
       return;
     }
-
     matches.slice(0, 6).forEach(function (d) {
       var perPerson = Math.round(d.price / state.people);
       var card = document.createElement('div');
@@ -355,23 +408,16 @@
         '<div><h4>' + escapeHtml(d.name) + '</h4>' +
         '<p>' + escapeHtml(d.desc) + '</p>' +
         '<span class="per-person">~' + pkr(perPerson) + ' / person (' + state.people + ' eating)</span></div>';
-
       var foot = document.createElement('div');
       foot.className = 'card-foot';
       var price = document.createElement('span');
-      price.className = 'price-pill';
-      price.textContent = pkr(d.price);
-
+      price.className = 'price-pill'; price.textContent = pkr(d.price);
       var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'add-btn';
-      btn.textContent = '+ Add';
+      btn.type = 'button'; btn.className = 'add-btn'; btn.textContent = '+ Add';
       btn.addEventListener('click', function () {
         addToCart({ key: d.id, name: d.name, variant: 'Combo Deal', price: d.price });
       });
-
-      foot.appendChild(price);
-      foot.appendChild(btn);
+      foot.appendChild(price); foot.appendChild(btn);
       card.appendChild(foot);
       budgetResults.appendChild(card);
     });
@@ -382,42 +428,44 @@
     DEALS.forEach(function (deal) {
       var card = document.createElement('article');
       card.className = 'deal-card';
-
       var top = document.createElement('div');
       var row = document.createElement('div');
       row.className = 'deal-top';
-      var h3 = document.createElement('h3');
-      h3.textContent = deal.name;
-      var chip = document.createElement('span');
-      chip.className = 'deal-chip' + (deal.lime ? ' lime' : '');
-      chip.textContent = deal.badge;
-      row.appendChild(h3);
-      row.appendChild(chip);
+      var h3 = document.createElement('h3'); h3.textContent = deal.name;
+      var chip = document.createElement('span'); chip.className = 'deal-chip'; chip.textContent = deal.badge;
+      row.appendChild(h3); row.appendChild(chip);
+      var desc = document.createElement('p'); desc.className = 'deal-desc'; desc.textContent = deal.desc;
+      top.appendChild(row); top.appendChild(desc);
 
-      var desc = document.createElement('p');
-      desc.className = 'deal-desc';
-      desc.textContent = deal.desc;
-      top.appendChild(row);
-      top.appendChild(desc);
-
-      var foot = document.createElement('div');
-      foot.className = 'card-foot';
-      var price = document.createElement('span');
-      price.className = 'price-pill';
-      price.textContent = pkr(deal.price);
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'add-btn';
-      btn.textContent = '+ Add Deal';
+      var foot = document.createElement('div'); foot.className = 'card-foot';
+      var price = document.createElement('span'); price.className = 'price-pill'; price.textContent = pkr(deal.price);
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'add-btn'; btn.textContent = '+ Add Deal';
       btn.addEventListener('click', function () {
         addToCart({ key: deal.id, name: deal.name, variant: 'Combo Deal', price: deal.price });
       });
-      foot.appendChild(price);
-      foot.appendChild(btn);
-
-      card.appendChild(top);
-      card.appendChild(foot);
+      foot.appendChild(price); foot.appendChild(btn);
+      card.appendChild(top); card.appendChild(foot);
       dealsGrid.appendChild(card);
+    });
+  }
+
+  function renderReviews() {
+    reviewsGrid.innerHTML = '';
+    HIGHLIGHT_REVIEWS.forEach(function (r) {
+      var card = document.createElement('article');
+      card.className = 'review-card';
+      card.innerHTML =
+        '<p class="review-quote">&ldquo;' + escapeHtml(r.text) + '&rdquo;</p>' +
+        '<div class="review-author"><strong>' + escapeHtml(r.name) + '</strong>' +
+        '<span>' + escapeHtml(r.meta) + '</span></div>';
+      reviewsGrid.appendChild(card);
+    });
+    reviewerChips.innerHTML = '';
+    OTHER_REVIEWERS.forEach(function (r) {
+      var chip = document.createElement('span');
+      chip.className = 'r-chip';
+      chip.innerHTML = '<strong>' + escapeHtml(r.name) + '</strong> &bull; ' + escapeHtml(r.meta);
+      reviewerChips.appendChild(chip);
     });
   }
 
@@ -425,11 +473,10 @@
     categoryPills.innerHTML = '';
     CATEGORY_ORDER.forEach(function (cat) {
       var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.role = 'tab';
+      btn.type = 'button'; btn.role = 'tab';
       btn.className = 'cat-pill' + (state.activeCategory === cat ? ' active' : '');
       btn.setAttribute('aria-selected', state.activeCategory === cat ? 'true' : 'false');
-      btn.textContent = cat;
+      btn.textContent = cat === 'Favorites' ? '♥ Favorites (' + state.favorites.length + ')' : cat;
       btn.addEventListener('click', function () {
         state.activeCategory = cat;
         renderCategoryPills();
@@ -444,12 +491,31 @@
     card.className = 'menu-card';
 
     var body = document.createElement('div');
-    var h4 = document.createElement('h4');
-    h4.textContent = item.name;
-    var p = document.createElement('p');
-    p.textContent = item.desc || '';
-    body.appendChild(h4);
+    var titleRow = document.createElement('div');
+    titleRow.className = 'card-title-row';
+    var h4 = document.createElement('h4'); h4.textContent = item.name;
+
+    var isFav = state.favorites.indexOf(item.id) !== -1;
+    var favBtn = document.createElement('button');
+    favBtn.type = 'button';
+    favBtn.className = 'fav-btn' + (isFav ? ' active' : '');
+    favBtn.setAttribute('aria-label', isFav ? 'Remove from favorites' : 'Save to favorites');
+    favBtn.textContent = isFav ? '♥' : '♡';
+    favBtn.addEventListener('click', function () { toggleFavorite(item.id); renderCategoryPills(); });
+
+    titleRow.appendChild(h4); titleRow.appendChild(favBtn);
+    body.appendChild(titleRow);
+
+    var p = document.createElement('p'); p.textContent = item.desc || '';
     body.appendChild(p);
+
+    var inCartQty = countInCartByItemId(item.id);
+    if (inCartQty > 0) {
+      var tag = document.createElement('span');
+      tag.className = 'in-cart-tag';
+      tag.textContent = 'In Cart: ' + inCartQty;
+      body.appendChild(tag);
+    }
 
     var vIdx = state.selectedVariants[item.id] || 0;
     var basePrice = item.variants ? item.variants[vIdx].price : item.price;
@@ -458,66 +524,38 @@
     var finalPrice = basePrice + (item.behariAddon && behariOn ? 100 : 0);
 
     if (item.variants && item.variants.length) {
-      var vr = document.createElement('div');
-      vr.className = 'variant-row';
+      var vr = document.createElement('div'); vr.className = 'variant-row';
       item.variants.forEach(function (v, idx) {
-        var vb = document.createElement('button');
-        vb.type = 'button';
+        var vb = document.createElement('button'); vb.type = 'button';
         vb.className = 'v-btn' + (idx === vIdx ? ' active' : '');
         vb.textContent = v.label + ' • ' + v.price;
-        vb.addEventListener('click', function () {
-          state.selectedVariants[item.id] = idx;
-          renderMenu();
-        });
+        vb.addEventListener('click', function () { state.selectedVariants[item.id] = idx; renderMenu(); });
         vr.appendChild(vb);
       });
       body.appendChild(vr);
     }
 
     if (item.behariAddon) {
-      var lbl = document.createElement('label');
-      lbl.className = 'addon-line';
-      var cb = document.createElement('input');
-      cb.type = 'checkbox';
-      cb.checked = behariOn;
-      cb.addEventListener('change', function () {
-        state.behariSelected[item.id] = cb.checked;
-        renderMenu();
-      });
-      var sp = document.createElement('span');
-      sp.textContent = 'Add Behari Kabab (+Rs. 100)';
-      lbl.appendChild(cb);
-      lbl.appendChild(sp);
+      var lbl = document.createElement('label'); lbl.className = 'addon-line';
+      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = behariOn;
+      cb.addEventListener('change', function () { state.behariSelected[item.id] = cb.checked; renderMenu(); });
+      var sp = document.createElement('span'); sp.textContent = 'Add Behari Kabab (+Rs. 100)';
+      lbl.appendChild(cb); lbl.appendChild(sp);
       body.appendChild(lbl);
     }
 
-    var foot = document.createElement('div');
-    foot.className = 'card-foot';
-    var price = document.createElement('span');
-    price.className = 'price-pill';
-    price.textContent = pkr(finalPrice);
-
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'add-btn';
-    btn.textContent = '+ Add';
+    var foot = document.createElement('div'); foot.className = 'card-foot';
+    var price = document.createElement('span'); price.className = 'price-pill'; price.textContent = pkr(finalPrice);
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'add-btn'; btn.textContent = '+ Add';
     btn.addEventListener('click', function () {
       var parts = [];
       if (vLabel) parts.push(vLabel);
       if (item.behariAddon && behariOn) parts.push('Behari Kabab');
       var fullVar = parts.join(' + ');
-      addToCart({
-        key: item.id + '|' + fullVar,
-        name: item.name,
-        variant: fullVar,
-        price: finalPrice
-      });
+      addToCart({ key: item.id + '|' + fullVar, name: item.name, variant: fullVar, price: finalPrice });
     });
-
-    foot.appendChild(price);
-    foot.appendChild(btn);
-    card.appendChild(body);
-    card.appendChild(foot);
+    foot.appendChild(price); foot.appendChild(btn);
+    card.appendChild(body); card.appendChild(foot);
     return card;
   }
 
@@ -525,12 +563,19 @@
     var q = state.searchQuery.trim().toLowerCase();
     var all = DEALS.concat(MENU_ITEMS);
     var filtered = all.filter(function (item) {
-      if (state.activeCategory !== 'All' && item.category !== state.activeCategory) return false;
+      if (state.activeCategory === 'Favorites' && state.favorites.indexOf(item.id) === -1) return false;
+      if (state.activeCategory !== 'All' && state.activeCategory !== 'Favorites' && item.category !== state.activeCategory) return false;
       if (!q) return true;
       return item.name.toLowerCase().indexOf(q) !== -1 ||
              item.category.toLowerCase().indexOf(q) !== -1 ||
              (item.desc && item.desc.toLowerCase().indexOf(q) !== -1);
     });
+
+    if (state.sortBy === 'low') {
+      filtered.sort(function (a, b) { return getItemMinPrice(a) - getItemMinPrice(b); });
+    } else if (state.sortBy === 'high') {
+      filtered.sort(function (a, b) { return getItemMinPrice(b) - getItemMinPrice(a); });
+    }
 
     resultsMeta.textContent = 'Showing ' + filtered.length + ' item' + (filtered.length === 1 ? '' : 's') +
       (state.activeCategory !== 'All' ? ' in ' + state.activeCategory : '') +
@@ -538,7 +583,14 @@
 
     menuContainer.innerHTML = '';
     if (filtered.length === 0) {
-      menuContainer.innerHTML = '<div class="empty-state"><strong>No matching items found.</strong><p>Try searching "pizza", "zinger", "broast", "pasta", or "deal".</p></div>';
+      menuContainer.innerHTML = '<div class="empty-state"><strong>No matching items found.</strong><p>Tap a heart ♥ to save favorites or search another keyword.</p></div>';
+      return;
+    }
+
+    if (state.sortBy !== 'default' || state.activeCategory === 'Favorites') {
+      var flatGrid = document.createElement('div'); flatGrid.className = 'menu-grid';
+      filtered.forEach(function (item) { flatGrid.appendChild(buildMenuCard(item)); });
+      menuContainer.appendChild(flatGrid);
       return;
     }
 
@@ -549,25 +601,18 @@
     });
 
     CATEGORY_ORDER.forEach(function (cat) {
-      if (cat === 'All' || !grouped[cat]) return;
-      var sec = document.createElement('div');
-      sec.className = 'menu-group';
-      var head = document.createElement('div');
-      head.className = 'menu-group-head';
-      var h3 = document.createElement('h3');
-      h3.textContent = cat;
+      if (cat === 'All' || cat === 'Favorites' || !grouped[cat]) return;
+      var sec = document.createElement('div'); sec.className = 'menu-group';
+      var head = document.createElement('div'); head.className = 'menu-group-head';
+      var h3 = document.createElement('h3'); h3.textContent = cat;
       head.appendChild(h3);
       if (CATEGORY_NOTES[cat]) {
-        var note = document.createElement('span');
-        note.className = 'menu-group-note';
-        note.textContent = CATEGORY_NOTES[cat];
+        var note = document.createElement('span'); note.className = 'menu-group-note'; note.textContent = CATEGORY_NOTES[cat];
         head.appendChild(note);
       }
-      var grid = document.createElement('div');
-      grid.className = 'menu-grid';
+      var grid = document.createElement('div'); grid.className = 'menu-grid';
       grouped[cat].forEach(function (item) { grid.appendChild(buildMenuCard(item)); });
-      sec.appendChild(head);
-      sec.appendChild(grid);
+      sec.appendChild(head); sec.appendChild(grid);
       menuContainer.appendChild(sec);
     });
   }
@@ -576,7 +621,6 @@
     var t = cartTotals();
     cartCountEl.textContent = String(t.count);
     cartSubtotalEl.textContent = pkr(t.total);
-
     if (t.count > 0) {
       mobileNavBadge.textContent = String(t.count);
       mobileNavBadge.hidden = false;
@@ -585,46 +629,28 @@
       mobileNavBadge.hidden = true;
       mobileNavCartLabel.textContent = 'Cart';
     }
-
     cartItemsEl.innerHTML = '';
     if (state.cart.length === 0) {
-      cartItemsEl.innerHTML = '<div class="cart-empty"><strong>Your order slip is empty</strong><p>Tap any item or deal to add it and send your order to WhatsApp.</p></div>';
+      cartItemsEl.innerHTML = '<div class="cart-empty"><strong>Your order slip is empty</strong><p>Add pizzas, burgers, broast, or hot deals to send your order to WhatsApp.</p></div>';
       return;
     }
-
     state.cart.forEach(function (entry) {
-      var row = document.createElement('div');
-      row.className = 'cart-row';
-
+      var row = document.createElement('div'); row.className = 'cart-row';
       var info = document.createElement('div');
-      var st = document.createElement('strong');
-      st.textContent = entry.name;
-      info.appendChild(st);
-      if (entry.variant) {
-        var cv = document.createElement('span');
-        cv.className = 'cvar';
-        cv.textContent = entry.variant;
-        info.appendChild(cv);
-      }
-      var cp = document.createElement('span');
-      cp.className = 'cprice';
+      var st = document.createElement('strong'); st.textContent = entry.name; info.appendChild(st);
+      if (entry.variant) { var cv = document.createElement('span'); cv.className = 'cvar'; cv.textContent = entry.variant; info.appendChild(cv); }
+      var cp = document.createElement('span'); cp.className = 'cprice';
       cp.textContent = pkr(entry.price) + ' × ' + entry.qty + ' = ' + pkr(entry.price * entry.qty);
       info.appendChild(cp);
 
-      var qb = document.createElement('div');
-      qb.className = 'qty-box';
-      var minus = document.createElement('button');
-      minus.type = 'button'; minus.className = 'qbtn'; minus.textContent = '−';
+      var qb = document.createElement('div'); qb.className = 'qty-box';
+      var minus = document.createElement('button'); minus.type = 'button'; minus.className = 'qbtn'; minus.textContent = '−';
       minus.addEventListener('click', function () { updateQty(entry.key, -1); });
-      var val = document.createElement('strong');
-      val.textContent = String(entry.qty);
-      var plus = document.createElement('button');
-      plus.type = 'button'; plus.className = 'qbtn'; plus.textContent = '+';
+      var val = document.createElement('strong'); val.textContent = String(entry.qty);
+      var plus = document.createElement('button'); plus.type = 'button'; plus.className = 'qbtn'; plus.textContent = '+';
       plus.addEventListener('click', function () { updateQty(entry.key, 1); });
       qb.appendChild(minus); qb.appendChild(val); qb.appendChild(plus);
-
-      row.appendChild(info);
-      row.appendChild(qb);
+      row.appendChild(info); row.appendChild(qb);
       cartItemsEl.appendChild(row);
     });
   }
@@ -634,6 +660,7 @@
     var lines = [
       'MOTU PATLU — ORDER SLIP ' + state.ticketId,
       'Type: ' + state.fulfillment,
+      'Payment: ' + payMethod.value,
       '------------------------'
     ];
     state.cart.forEach(function (c, i) {
@@ -642,19 +669,11 @@
     lines.push('------------------------');
     lines.push('Estimated Subtotal: ' + pkr(t.total));
     if (custName.value.trim()) lines.push('Name: ' + custName.value.trim());
-    if (state.fulfillment === 'Home Delivery' && custAddress.value.trim()) {
-      lines.push('Address: ' + custAddress.value.trim());
-    }
+    if (custAddress.value.trim()) lines.push((state.fulfillment === 'Home Delivery' ? 'Address: ' : 'Pickup Time: ') + custAddress.value.trim());
     if (custNotes.value.trim()) lines.push('Notes: ' + custNotes.value.trim());
     lines.push('');
     lines.push('Please confirm order & timing. JazakAllah!');
     return lines.join('\n');
-  }
-
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, function (s) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s];
-    });
   }
 
   function checkReorderBtn() {
@@ -662,12 +681,14 @@
     reorderHeroBtn.hidden = !(Array.isArray(last) && last.length > 0);
   }
 
-  // Event Bindings
+  // Events
   openCartBtn.addEventListener('click', openCart);
   mobileNavCartBtn.addEventListener('click', openCart);
   closeCartBtn.addEventListener('click', closeCart);
   cartBackdrop.addEventListener('click', closeCart);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !cartDrawer.hidden) closeCart(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && cartDrawer.classList.contains('is-open')) closeCart();
+  });
 
   menuSearch.addEventListener('input', function () {
     state.searchQuery = menuSearch.value;
@@ -677,30 +698,29 @@
   clearSearchBtn.addEventListener('click', function () {
     menuSearch.value = ''; state.searchQuery = ''; clearSearchBtn.hidden = true; renderMenu(); menuSearch.focus();
   });
+  sortSelect.addEventListener('change', function () {
+    state.sortBy = sortSelect.value;
+    renderMenu();
+  });
 
-  // Fulfillment toggle
   var ftBtns = document.querySelectorAll('.ft-btn');
   for (var i = 0; i < ftBtns.length; i++) {
     ftBtns[i].addEventListener('click', function () {
       for (var j = 0; j < ftBtns.length; j++) ftBtns[j].classList.remove('active');
       this.classList.add('active');
       state.fulfillment = this.getAttribute('data-mode');
-      custAddress.placeholder = state.fulfillment === 'Home Delivery'
-        ? 'Delivery Address / Street / Landmark'
-        : 'Estimated pickup time (e.g. in 25 mins)';
+      custAddress.placeholder = state.fulfillment === 'Home Delivery' ? 'Delivery Address / Street / Landmark' : 'Pickup time (e.g. in 25 mins)';
     });
   }
 
-  // Send Order via WhatsApp
   sendWhatsappBtn.addEventListener('click', function () {
     if (state.cart.length === 0) { showToast('Add items to your cart first.'); return; }
     saveJson(LAST_ORDER_KEY, state.cart);
     checkReorderBtn();
     var slip = buildOrderSlip();
-    var url = 'https://wa.me/' + DELIVERY_WHATSAPP + '?text=' + encodeURIComponent(slip);
     state.ticketId = genTicket();
     ticketIdEl.textContent = state.ticketId;
-    window.open(url, '_blank', 'noopener,noreferrer');
+    window.open('https://wa.me/' + DELIVERY_WHATSAPP + '?text=' + encodeURIComponent(slip), '_blank', 'noopener,noreferrer');
   });
 
   copyOrderBtn.addEventListener('click', function () {
@@ -709,21 +729,16 @@
   });
 
   clearCartBtn.addEventListener('click', function () {
-    state.cart = []; saveJson(CART_KEY, state.cart); renderCart(); showToast('Cart cleared.');
+    state.cart = []; saveJson(CART_KEY, state.cart); renderCart(); renderMenu(); showToast('Cart cleared.');
   });
 
   reorderHeroBtn.addEventListener('click', function () {
     var last = loadJson(LAST_ORDER_KEY, null);
     if (Array.isArray(last) && last.length > 0) {
-      state.cart = last.slice();
-      saveJson(CART_KEY, state.cart);
-      renderCart();
-      openCart();
-      showToast('Last order loaded!');
+      state.cart = last.slice(); saveJson(CART_KEY, state.cart); renderCart(); renderMenu(); openCart(); showToast('Last order loaded!');
     }
   });
 
-  // Quick add hero deal
   var quickBtns = document.querySelectorAll('[data-quick-deal]');
   for (var q = 0; q < quickBtns.length; q++) {
     quickBtns[q].addEventListener('click', function () {
@@ -733,7 +748,6 @@
     });
   }
 
-  // Gallery jump buttons
   var catTiles = document.querySelectorAll('[data-jump-cat]');
   for (var k = 0; k < catTiles.length; k++) {
     catTiles[k].addEventListener('click', function () {
@@ -745,13 +759,8 @@
     });
   }
 
-  // Budget Deal Finder controls
-  peopleMinus.addEventListener('click', function () {
-    if (state.people > 1) { state.people -= 1; renderBudgetFinder(); }
-  });
-  peoplePlus.addEventListener('click', function () {
-    if (state.people < 15) { state.people += 1; renderBudgetFinder(); }
-  });
+  peopleMinus.addEventListener('click', function () { if (state.people > 1) { state.people -= 1; renderBudgetFinder(); } });
+  peoplePlus.addEventListener('click', function () { if (state.people < 15) { state.people += 1; renderBudgetFinder(); } });
   var bPills = document.querySelectorAll('.budget-pill');
   for (var b = 0; b < bPills.length; b++) {
     bPills[b].addEventListener('click', function () {
@@ -762,30 +771,23 @@
     });
   }
 
-  // Copy chips
   var copyChips = document.querySelectorAll('[data-copy]');
   for (var c = 0; c < copyChips.length; c++) {
-    copyChips[c].addEventListener('click', function () {
-      copyText(this.getAttribute('data-copy'), 'Copied to clipboard!');
-    });
+    copyChips[c].addEventListener('click', function () { copyText(this.getAttribute('data-copy'), 'Copied!'); });
   }
 
-  // Share menu button
   shareMenuBtn.addEventListener('click', function () {
-    var msg = 'Check out Motu Patlu — Pizza Corner & Fried Chicken menu & deals!\nOrder directly on WhatsApp: 0342-7799332\n' + window.location.href;
+    var msg = 'Order online from Motu Patlu — Pizza Corner & Fried Chicken!\nDelivery: 0342-7799332 | Location: https://share.google/kRhfAjRZ3ypCwH3FT\nMenu: ' + window.location.href;
     window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
   });
 
-  // Private Complaints & Feedback form -> 0307-0607363
   feedbackForm.addEventListener('submit', function (e) {
     e.preventDefault();
     var name = document.getElementById('fbName').value.trim();
     var type = document.getElementById('fbType').value;
     var message = document.getElementById('fbMessage').value.trim();
     if (!message) { showToast('Please write your message first.'); return; }
-    var text = 'MOTU PATLU — ' + type.toUpperCase() + '\n' +
-      (name ? 'From: ' + name + '\n' : '') +
-      'Message: ' + message;
+    var text = 'MOTU PATLU — ' + type.toUpperCase() + '\n' + (name ? 'From: ' + name + '\n' : '') + 'Message: ' + message;
     window.open('https://wa.me/' + FEEDBACK_WHATSAPP + '?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
     feedbackForm.reset();
     showToast('Opening WhatsApp feedback chat...');
@@ -794,9 +796,11 @@
   var yearNow = document.getElementById('yearNow');
   if (yearNow) yearNow.textContent = String(new Date().getFullYear());
 
-  // Boot
+  // Always guarantee closed drawer on initial load
+  closeCart();
   renderBudgetFinder();
   renderDeals();
+  renderReviews();
   renderCategoryPills();
   renderMenu();
   renderCart();
